@@ -1,0 +1,50 @@
+{
+  "episode": "EP.018",
+  "technical_status": "PASS",
+  "method": "Independent Python, FFprobe and FFmpeg validation using the same 12 checks specified by TEC Production Validation Toolkit v0.1.0; repository script itself was not executed.",
+  "passed_checks": 12,
+  "total_checks": 12,
+  "expected": {
+    "sha256": "21553e1985d56afdf65a83b18a05f62ce2581055fb274f328ded6307234809da",
+    "size_bytes": 4098397,
+    "filename": "TEC_EP018_FINAL.mp4",
+    "reference": "EP.018 production handoff metadata"
+  },
+  "actual": {
+    "filename": "TEC_EP018_FINAL(2).mp4",
+    "size_bytes": 4098397,
+    "sha256": "21553e1985d56afdf65a83b18a05f62ce2581055fb274f328ded6307234809da",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": 48000,
+    "duration_seconds": 36.0
+  },
+  "checks": {
+    "file_integrity": true,
+    "file_size": true,
+    "mp4_extension": true,
+    "mp4_container": true,
+    "resolution": true,
+    "frame_rate": true,
+    "video_codec": true,
+    "pixel_format": true,
+    "audio_codec": true,
+    "sample_rate": true,
+    "valid_duration": true,
+    "decoding": true
+  },
+  "warnings": [],
+  "decoding_errors": "",
+  "decoding_exit_code": 0,
+  "video_frame_count_reported": 1080,
+  "human_quality_review_required": true,
+  "publishing_authorization_granted": false,
+  "limitations": [
+    "Average frame rate does not establish constant frame timing.",
+    "Technical validation does not establish engineering accuracy, narrative quality or publishing authorization."
+  ]
+}

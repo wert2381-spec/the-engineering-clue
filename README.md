@@ -2,116 +2,80 @@
 
 > Every detail has a reason.
 
-## Project Overview
+An independent, human-supervised engineering education project combining mechanical engineering, AI-assisted software development, procedural 3D visualization, and short-form video production.
 
-The Engineering Clue is an independent AI-assisted
-engineering education and content production project
-created by a mechanical design and R&D engineer
-based in South Korea.
+[YouTube channel](https://www.youtube.com/@TheEngineeringClue) · [CI runs](https://github.com/wert2381-spec/the-engineering-clue/actions/workflows/tests.yml) · [Grok integration roadmap](roadmap/grok-integration.md)
 
-The project explains the engineering principles
-behind everyday objects, structures, and technologies
-through short-form educational videos for a global
-audience.
+## What is working today
 
-## Project Status
+- An engineering content production workflow with separate research, production, review, and publishing stages.
+- A Python video validation CLI that checks file identity, technical specifications, and full audio/video decoding.
+- Automated unit and integration tests, including synthetic MP4 fixtures, with a GitHub Actions workflow targeting Python 3.11, 3.12, and 3.13.
+- A real-world technical validation case on an original TEC production video.
+- Documented AI video model selection, resource management, and human approval policies.
 
-- Status: Active development and production
-- Episodes produced: 17
-- Target audience: Global, primarily United States
-- Video format: 1080 x 1920, 30 FPS
-- Duration: 35–45 seconds
-- Language: English
+The repository contains AI-assisted code and documentation. Human engineering review and publishing authorization remain separate from automated technical validation. Grok integration is proposed, not yet implemented.
 
-## System Architecture
+## Real-world validation: EP.018
 
-The project uses a structured multi-agent workflow
-with specialized responsibilities.
+The original video, *Why Sink Pipes Are Curved*, was independently checked using Python, FFprobe, and FFmpeg against its recorded handoff metadata. The checks match those defined by the toolkit; the repository script itself was not executed for this particular report.
 
-| Component | Responsibility |
+| Metric | Verified result |
 |---|---|
-| ChatGPT | Research, scripting, engineering validation |
-| ChatGPT Work | 3D visualization, animation, rendering |
-| AI Operations Agent | Project management and monitoring |
-| Higgsfield | AI media and voice generation |
-| vidIQ | Publishing workflow |
-| Human Engineer | Final technical and quality approval |
+| Technical checks | 12/12 passed |
+| File size | 4,098,397 bytes |
+| SHA-256 | Matches recorded handoff checksum |
+| Resolution | 1080 × 1920 |
+| Average frame rate | 30 fps |
+| Duration | 36 seconds |
+| Video / audio | H.264 / AAC, 48 kHz |
+| Full audio/video decode | Passed, no errors |
 
-## Production Pipeline
+[Read the actual validation report](EP018_validation_report.json). The original video is not included in this repository. The report does not establish engineering accuracy, constant frame timing, or publishing authorization.
 
-1. Engineering topic discovery
-2. Technical research and validation
-3. Script and storyboard development
-4. 3D modeling and AI-assisted visualization
-5. Voice generation and video production
-6. Independent quality assurance
-7. Human approval
-8. Scheduled publishing
-9. Performance analysis
+## Run the validation toolkit
 
-## Engineering and Quality Assurance
+Requirements: Python 3.11 or later, FFmpeg and FFprobe available on PATH. No third-party Python packages are required.
 
-The project prioritizes:
+```bash
+python tools/validate_video.py --help
+python tools/validate_video.py input.mp4 --sha256 YOUR_APPROVED_64_CHARACTER_SHA256 --size YOUR_APPROVED_SIZE_IN_BYTES --report report.json
+```
 
-- Scientific and engineering accuracy
-- Physical consistency
-- Visual clarity
-- Independent quality verification
-- Reproducible production workflows
-- Cost and resource optimization
+Replace the example arguments with a real file and independently recorded expected values. The CLI returns 0 for a technical pass, 1 for a failed check, or 2 for an input/runtime error. Duration outside the recommended 35–40 seconds generates a warning. The CLI does not authorize publication.
 
-## Resource Optimization
+Run the tests locally:
 
-The project continuously evaluates:
+```bash
+python -m unittest discover -s tests -v
+```
 
-- AI model performance
-- Generation costs
-- Agent usage limits
-- Production efficiency
-- Workflow reliability
-- Output quality
+The test suite creates temporary synthetic video fixtures; no unpublished TEC video or API key is required. See the [CI workflow and run history](https://github.com/wert2381-spec/the-engineering-clue/actions/workflows/tests.yml) for actual execution results.
 
-## Proposed Grok Integration
+## Technical documentation
 
-The next development phase aims to evaluate
-and integrate Grok capabilities into the existing
-engineering production workflow.
+| Document | Scope |
+|---|---|
+| [System architecture](docs/system-architecture.md) | Component responsibilities and governance |
+| [Production pipeline](docs/production-pipeline.md) | Research, production, recovery, and publishing handoff |
+| [Quality assurance](docs/quality-assurance.md) | Engineering review and acceptance criteria |
+| [AI model comparison](benchmarks/ai-model-comparison.md) | Initial operational video-generation pilot |
+| [Resource optimization](benchmarks/resource-optimization.md) | Direct 3D production and resource management |
+| [Grok integration roadmap](roadmap/grok-integration.md) | Proposed development and benchmarking plan |
 
-Potential applications include:
+## Why build with Grok?
 
-- Grok Build: Production software and automation
-- Grok API: Research and workflow orchestration
-- Grok Imagine: Engineering visualization
-- Grok Bot: Repetitive operational tasks
+The next development objective is to transform repeated AI-assisted production tasks into reusable, testable software. Proposed areas include:
 
-The objective is to benchmark practical AI
-performance in real-world engineering workflows
-and provide measurable product feedback.
+- **Grok Build:** procedural geometry, deterministic animation, checkpoint recovery, and validation utilities.
+- **Grok API:** structured research and metadata processing, with deterministic checks and independent review.
+- **Grok Imagine:** matched engineering visualization benchmarks assessing geometry, motion, consistency, and resource consumption.
+- **Grok Bot:** read-only operational reporting and readiness checks, subject to human authorization for external actions.
 
-## Roadmap
+The project intends to document reproducible benchmark tasks, failures, correction requirements, and practical product feedback. Planned efficiency targets are not measured achievements. Any future public release of code or datasets is subject to applicable rights and licensing.
 
-- [x] Establish project identity
-- [x] Build multi-agent production workflow
-- [x] Establish quality assurance standards
-- [x] Benchmark AI generation models
-- [ ] Expand production automation
-- [ ] Evaluate Grok integration
-- [ ] Develop quantitative performance dashboards
-- [ ] Improve scalability and operational efficiency
+## About the creator
 
-## Creator
+Mechanical design and R&D engineer based in South Korea, with a background in mechanical engineering, CAD, and AI-assisted technical workflows.
 
-Hyungjin Ki
-
-Mechanical Design and R&D Engineer
-
-- Mechanical Engineering
-- Mechanical Design
-- 3D CAD
-- AI-assisted Engineering
-- Multi-agent Workflow Development
-
-## Project Links
-
-YouTube:
-https://www.youtube.com/@TheEngineeringClue
+**Every engineering claim requires evidence. Every AI integration should deliver measurable value.**
